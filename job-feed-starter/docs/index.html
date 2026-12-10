@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fresher Job Feed</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to job listings</a>
+
+  <header class="site-header">
+    <div class="container">
+      <h1>Fresher Job Feed</h1>
+      <p class="subtitle">Entry-level and internship roles, deduplicated and sorted newest first.</p>
+    </div>
+  </header>
+
+  <main id="main-content" class="container" tabindex="-1">
+    <search class="filters-wrap">
+      <form id="filter-form" class="filters" novalidate>
+        <div class="field">
+          <label for="city-filter">City</label>
+          <select id="city-filter" name="city">
+            <option value="">All cities</option>
+          </select>
+        </div>
+
+        <div class="field field-search">
+          <label for="title-search">Role title</label>
+          <input
+            id="title-search"
+            name="q"
+            type="search"
+            placeholder="e.g. analyst, backend"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            enterkeyhint="search"
+          >
+        </div>
+
+        <div class="field-action">
+          <button type="button" id="reset-filters" class="btn-secondary">Clear filters</button>
+        </div>
+      </form>
+    </search>
+
+    <div class="status-bar">
+      <p id="result-count" class="result-count">Loading fresher jobs…</p>
+    </div>
+
+    <p id="live-status" class="visually-hidden" role="status" aria-live="polite"></p>
+
+    <div id="error-message" class="state-box state-error" role="alert" hidden></div>
+    <div id="empty-state" class="state-box state-empty" hidden></div>
+
+    <ul id="job-list" class="job-list" role="list"></ul>
+  </main>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
+
