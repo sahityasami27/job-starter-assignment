@@ -1,0 +1,4 @@
+[build]
+  base = "job-feed-starter"
+  command = "python build_static.py"
+  publish = "docs"
